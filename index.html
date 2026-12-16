@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雨落操场 · 校园积水探究室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173b45;background:#eff5f4;--deep:#075c5a;--line:#d4e3e2;--muted:#48666d;--ink:#123b44;font:16px/1.59 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}h1,h2,h3,p{margin:0}p+p{margin-top:.6em}button,textarea,input{font:inherit;color:inherit}button{cursor:pointer;font-weight:600;font-size:15px;padding:8px 13px;background:white;border:1px solid #c8dbd9;border-radius:10px;transition:background .15s,transform .15s}button:hover{background:#e6f4ef;border-color:#90b8b2}button:active{transform:scale(.98)}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #d88c42;outline-offset:2px}button:disabled{opacity:.58;cursor:default}button[aria-pressed=true]{border:1px solid #12756a;background:#e3f6ee;color:#035747;box-shadow:inset 0 0 0 1px #12756a}button.back{background:transparent;border-color:transparent;color:#355960;padding-inline:6px}button.primary{padding:12px 16px;background:var(--deep);border:0;color:white;border-radius:11px;font-size:16px;box-shadow:0 3px 0 #053f40}button.primary:hover{background:#086d68}.mainbtn{width:100%;margin:4px 0 2px}
+header{border-bottom:1px solid var(--line);background:#fff}.wrap{width:min(1210px,94%);margin:auto}.bar,.brand,.row,.btns,.chipset,.topline,.smallrow,.assistant,.snav,.range,.tips,.step{display:flex;align-items:center;gap:10px}.row,.bar,.topline,.smallrow{justify-content:space-between}.btns,.chipset,.smallrow,.row{flex-wrap:wrap}.bar{padding:12px 0}.brand{color:#103e47;font-size:21px;font-weight:800;letter-spacing:.03em}.brand svg{width:40px;height:40px}.brand span{font-size:14px;font-weight:500;color:var(--muted);border-left:1px solid #cbded9;padding-left:12px}.btns button{padding:7px 12px;font-size:14px}.topline{padding:21px 0 18px;flex-wrap:wrap}.tagline,small,.meta,.micro{font-size:14px;color:var(--muted)}.tagline{color:#097366;font-weight:700;letter-spacing:.05em;margin-bottom:4px}h1{font-size:clamp(23px,2.4vw,32px);letter-spacing:-.025em;line-height:1.35}h2{font-size:22px;line-height:1.45}h3{font-size:17px;line-height:1.5}strong,b{color:#0e434b}.snav{gap:0;flex-wrap:wrap}.step{gap:6px;font-size:14px;color:#577075;padding-right:9px}.step:last-child{padding:0}.step i{font:600 13px/24px system-ui,sans-serif;display:inline-block;width:24px;text-align:center;border-radius:50%;background:#dee9e7;color:#40666a}.step.now{color:#00584b;font-weight:750}.step.now i{background:var(--deep);color:#fff}.step.ok i{color:#00584b;background:#cbe7dc}
+main{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:20px;align-items:start}.panel{background:#fff;border-radius:19px;border:1px solid #d6e3e2;box-shadow:0 5px 20px #1b53550a;overflow:hidden}.lheader{padding:16px 20px 12px}.field{padding:22px 24px}.scene{position:relative;overflow:hidden;background:#dbeee7;isolation:isolate}.scene>div:first-child{margin:-1.5% 0 -1.7%}.weather{position:absolute;left:15px;bottom:14px;display:flex;align-items:center;gap:10px;background:#123941ed;color:white;padding:7px 14px;border-radius:10px;font-size:14px;box-shadow:0 2px 8px #14363b38}.weather strong{color:#fff;font-size:17px}.chart{padding:14px 20px 5px}#curve>svg{display:block;width:100%;height:auto}.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.tabs button{font-size:14px;padding:5px 10px}.line{height:1px;background:#dbe6e3;margin:17px 0}.under{padding:14px 20px;border-top:1px solid #e1ebe9;font-size:14px;color:#3d6068}.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}.legend span:before{content:'';display:inline-block;vertical-align:middle;background:#8dc7df;width:12px;height:11px;margin-right:5px;border-radius:2px}.legend .water:before{background:#bd551d;height:3px;width:15px}.range{padding:0 1px 12px}.range input{min-width:40px;flex:1;accent-color:#116e69;cursor:pointer}.range button{font-size:14px;padding:5px 11px}.range>span{font-variant-numeric:tabular-nums;min-width:57px;text-align:right}.head{margin:0 0 13px}.head .meta{margin-top:6px}.prompt{font-weight:650;margin:15px 0 7px;line-height:1.55;display:block}.chipset{gap:7px}.chipset>button{font-weight:500;padding:8px 12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid2 button{padding:10px 6px}.option{display:block;width:100%;text-align:left;padding:11px 13px;margin:7px 0;font-weight:500}.option span{display:block;font-size:14px;font-weight:400;margin-top:3px;color:#496c6e}textarea{width:100%;border:1px solid #bacfce;background:#fcfefd;display:block;line-height:1.6;padding:9px 12px;border-radius:10px;resize:vertical;min-height:66px}textarea::placeholder{color:#708688}.tip,.assistant,.fact,.solo{background:#eaf5f1;border-radius:12px;padding:12px 15px;margin:12px 0;line-height:1.65;overflow-wrap:anywhere}.assistant{align-items:start;gap:10px}.assistant svg{width:32px;flex:none}.assistant p{margin:3px 0}.assistant strong{color:#0b6257}.assistant .meta{font-weight:400}.fact{background:#fff4de;color:#694319;border-left:3px solid #d39a50;border-radius:3px 10px 10px 3px}.solo{background:#edf4fa}.notice{font-size:14px;color:#973b24;min-height:0;margin:9px 0 2px}.notice:empty{height:4px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.chips button{font-size:14px;padding:7px 10px}.list{list-style:none;padding:0;margin:0}.list li{margin:8px 0}.mode{margin:14px 0 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mode label{font-size:14px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}.mode input{accent-color:var(--deep);margin:0}.chartHdr{gap:4px}.tablepad{padding:0 18px 16px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:center;line-height:1.5;font-variant-numeric:tabular-nums}th{background:#edf4f2;color:#446266;font-weight:600;white-space:nowrap}td,th{padding:7px 4px;border-bottom:1px solid #dfebe9}tr.active{background:#f9faf2}td:first-child,th:first-child{text-align:left;padding-left:10px}td b{font-size:16px}td button{font-size:14px;padding:3px 7px}details{margin-top:11px}summary{font-size:14px;color:#205b5b;cursor:pointer;font-weight:600}.hbtn{font-size:14px;padding:5px 10px}.data{font-variant-numeric:tabular-nums;color:#15545f}.test-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:9px 0}.test-grid button{min-width:0;padding:7px 2px;display:grid;grid-template-rows:22px 48px 22px;justify-items:center;background:#f9fcfc}.test-grid button s{width:21px;background:#78bcd7;align-self:end;border-radius:4px 4px 1px 1px}.test-grid [aria-pressed=true] s{background:#157468}.test-grid button small{font-size:13px}.test-grid [aria-pressed=true]{background:#e5f5f3}.logline{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.logline p{margin:5px 0}.report{padding:5px 0 2px;overflow-wrap:anywhere}.report h3{margin:12px 0 4px}.report p{font-size:15px}.report .fact{font-size:15px}.score{font-size:22px;font-weight:750}.report li{margin-bottom:12px}dialog{width:min(92%,640px);border:1px solid #bfdbd7;border-radius:16px;max-height:84vh;overflow:auto;color:inherit;padding:22px 25px;box-shadow:0 12px 55px #153b4644}dialog::backdrop{background:#11363fb0}dialog .row{margin-bottom:15px}dialog h3{margin:14px 0 5px}footer{padding:17px 0 32px;font-size:14px;color:var(--muted)}.pad{padding-top:12px}.footpill{color:#105659;font-weight:600;font-size:14px}.nowrap{white-space:nowrap}.compact .prompt{margin-top:11px}
+@media(max-width:960px){.wrap{width:96%}.topline{gap:12px}main{gap:12px;grid-template-columns:1.1fr 1fr}.field{padding:17px}.tablepad{padding:0 10px 12px}.legend{font-size:14px}th,td{font-size:13px}.lheader,.chart{padding-inline:13px}.brand span{display:none}}
+@media(max-width:780px){.wrap{width:min(96%,630px)}.bar{padding:9px 0}.topline{padding:14px 3px;gap:10px}main{grid-template-columns:1fr}.scene>div:first-child{margin:-3% 0 -3%}.field{padding:18px}.chart{padding-top:10px}.brand{font-size:18px;gap:5px}.brand svg{height:32px;width:32px}.btns{gap:5px}.btns button{padding:5px 8px}.weather{bottom:7px;left:8px;padding:5px 11px;font-size:13px}.weather strong{font-size:14px}.step{padding-right:8px;font-size:14px;gap:4px}.lheader{padding:11px}.range{padding-bottom:10px}.panel{border-radius:14px}.chartHdr{flex-wrap:wrap}.bar .btns button{font-size:13px}footer,.under{padding-inline:6px}.step i{width:21px;line-height:21px}.grid2 button{font-size:15px}.brand span{display:none}}
+@media(max-width:420px){.btns button{padding:5px}.brand{font-size:16px}.step{font-size:13px}.tablepad{padding-inline:6px}td,th{padding:6px 3px;font-size:13px}.lheader h3{font-size:16px}.field{padding:14px}.tabs button{font-size:13px;padding:4px 8px}.step i{display:none}h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:light;--text:"Times New Roman","SimSun","宋体","Songti SC","Noto Serif CJK SC",serif}
+body{font-family:var(--text);--deep:#076c69;--ink:#0f2f46;--muted:#405e6b;color:#091d29;background:linear-gradient(172deg,#e4f1f5 0,#f4f9f8 52%,#edf5f0 100%);min-height:100vh}
+header{background:#112e47;color:#fff;border:0}
+.brand{color:#fff;font-size:22px;letter-spacing:.07em}.brand span{color:#e2f4fa;border-color:#8195a1;font-size:15px;letter-spacing:.06em}.brand svg{width:37px;height:37px}
+.bar{padding:10px 0}.btns button{background:transparent;color:white;border-color:#628094;padding:5px 13px;border-radius:7px}.btns button:hover{background:#244c62}
+.topline{padding:20px 0;gap:10px;align-items:center}h1,h2,h3{color:#102e45}h1{font-size:clamp(22px,2.15vw,30px);line-height:1.4;letter-spacing:0}h2{font-size:23px}
+.step{font-size:14px;padding-right:12px;gap:5px;color:#425f6a}.step i{font-family:var(--text);background:#d4e5e7;color:#0e4c5c}.step.now i{background:#087064;color:white}.step.ok i{background:#bae8d7}
+.panel{border-radius:15px;border:1px solid #ccdfdf;box-shadow:0 6px 24px #1e51680b}
+.lheader{padding:12px 18px}.lheader h3{font-size:17px}.tabs button{padding:4px 11px;border-radius:7px}.tabs button[aria-pressed=true]{color:white;background:#0a686b;border-color:#0a686b;box-shadow:none}
+.scene>div:first-child{margin:0}.scene{background:#cadfde}.weather{left:14px;bottom:12px;font-size:15px;gap:9px;padding:5px 13px;border-radius:8px;background:#0c2c40ed}.weather strong{font-size:19px;color:#b6f5fc}
+.chart{padding:10px 18px 0}.legend span:before{background:#67b9ec}.legend .water:before{background:#d85416}.chartHdr{margin-bottom:1px}.range{padding-bottom:10px}
+#curve svg .mark{cursor:pointer}#curve svg .mark:hover{fill:#095574;fill-opacity:.045}
+#curve svg text{font-weight:600}.tablepad{padding:0 18px 12px}td,th{padding:5px 4px}
+table th{background:#ecf3f7;color:#2a5164}tr.active{background:#e7f6f1}td b{color:#0e435a}tr.active td:first-child{box-shadow:inset 3px 0 #078578}
+.under{padding:9px 18px;color:#2e5260;font-size:14px;line-height:1.5}.under details{margin-top:5px}.under summary{font-size:14px}
+.field{padding:20px 23px} .head{margin-bottom:12px}.capline{font-size:14px;display:flex;align-items:center;gap:8px;font-weight:bold;letter-spacing:.06em;color:#066860;margin-bottom:9px}
+.capline::before{content:"";width:19px;height:3px;border-radius:3px;background:#e69643}
+.tip,.fact,.solo,.assistant{border-radius:8px}.tip{background:#eaf4fb;color:#0b364f;border-left:3px solid #398fc6}.assistant{background:#e4f5ef;border-left:3px solid #12806c}.fact{background:#fff3dd;border-left:3px solid #e6a143;color:#593419}.fact b{color:#593419}
+.prompt{font-size:16px;margin:14px 0 7px}.chipset>button{flex:auto}.grid2 button,.chipset>button,.option{background:#fff;border-radius:8px;font-size:15px;line-height:1.5}.grid2 button{padding:10px 5px}.option{padding:9px 12px}.option span{color:#365463}
+button:hover{background:#edf8f6}.grid2 button:hover,.chipset button:hover,.option:hover{background:#f3f9f8}
+button[aria-pressed=true],.grid2 button[aria-pressed=true],.option[aria-pressed=true],.chipset button[aria-pressed=true]{border-color:#08776c;box-shadow:inset 0 0 0 1px #08776c;background:#e0f5ec;color:#07544d;font-weight:bold}
+button.primary{background:#096d68;box-shadow:0 2px 0 #044846;border-radius:9px;padding:11px 16px}button.primary:hover{background:#045954}textarea{font-size:16px;line-height:1.6;min-height:74px}textarea::placeholder{color:#58747b}
+.num{display:flex;align-items:center;gap:9px;margin:6px 0 0}.num input,.codein{width:110px;min-width:0;border:1px solid #9cbdbb;border-radius:7px;background:#fcfefd;padding:6px 12px;color:#112f45}.num input{font-size:20px}
+.mode{margin:11px 0 0;gap:9px;font-size:14px}.settings{border-top:1px solid #dbe7e5;padding-top:10px;margin-top:17px}.settings label{font-size:14px}.codein{width:160px;font-size:15px}.settings .row{margin:10px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.split>div{background:#e7f4fb;padding:14px;border-radius:10px}.split>div+div{background:#e4f5ec}.split b{display:block;font-size:27px;line-height:1.4;margin-top:5px}
+.ghost{border:0;color:#075f66;background:transparent;text-decoration:underline;text-underline-offset:4px;padding:0;font-size:14px}
+.report .take{padding:12px;background:#f4f8fa;border-left:3px solid #2981b3;overflow-wrap:anywhere;margin-bottom:10px}
+.transfer #record,.transfer #how,.transfer #mode{display:none}.transfer #record[disabled]{display:none}
+div.logline p,.assistant p,.report p,dialog p{overflow-wrap:anywhere}.notice:not(:empty){font-weight:bold}
+@media(max-width:1120px){.topline{padding:12px 0}.field{padding:16px}.lheader{padding:10px 12px}.btns button{padding:5px 10px}}
+@media(max-width:780px){.wrap{width:min(95%,630px)}.topline{padding:13px 2px;gap:10px}h1{font-size:21px}.bar{padding:8px 0}.brand{font-size:18px;gap:6px}.brand svg{height:31px;width:31px}.btns{gap:5px}.btns button{padding:5px 8px}.lheader h3{font-size:16px}.chart{padding:10px 12px 0}.tablepad{padding:0 10px 10px}.weather{left:8px;bottom:7px;padding:3px 10px;font-size:13px}.weather strong{font-size:16px}.step{font-size:14px;padding:0;gap:4px}.snav{justify-content:space-between;width:100%;flex-wrap:wrap}.field{padding:15px 14px}h2{font-size:21px}.under{padding:10px 12px}.tabs{gap:4px}.tabs button{padding:4px 8px}.grid2 button{font-size:15px}.split{gap:8px}.split>div{padding:12px 8px}.split b{font-size:24px}.legend{gap:7px}footer{padding:12px 0 28px}#work{scroll-margin-top:8px}.chartHdr{font-size:13px}.step i{width:20px;line-height:20px}.tablepad td,.tablepad th{font-size:14px}.option span{line-height:1.5}}
+@media(max-width:510px){.step i{display:none}.step.now{border-bottom:2px solid var(--deep);padding-bottom:2px}.step{font-size:14px}h1{font-size:20px}.bar{gap:5px;flex-wrap:wrap}.brand{font-size:16px;letter-spacing:0}.brand svg{width:26px;height:26px}.btns button{padding:5px 6px}.mode{flex-wrap:wrap}.lheader{gap:6px}.chipset>button{font-size:14px;padding:8px 6px}.grid2 button{font-size:14px}.tablepad td,.tablepad th{font-size:13px}.tablepad td:first-child{padding-left:5px}.under td{padding:5px 1px}.under td:first-child{padding-left:0}.capline{font-size:13px}.chartHdr small,.legend{font-size:13px}dialog{padding:15px}.split b{font-size:21px}}
+@media(max-width:350px){.step{font-size:12px}.btns{gap:2px}.btns button{padding:5px}.tablepad td,.tablepad th{font-size:12px}.grid2{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#087d7b"/><path d="M22 6C19 12 12 18 12 23a10 10 0 0 0 20 0c0-5-7-11-10-17" fill="#a2e2da"/><path d="M7 29q5-4 11 0t11 0t9 0M9 34q5-4 11 0t11 0t6 0" stroke="#fcf8e2" stroke-width="2" fill="none" stroke-linecap="round"/></svg>雨落操场<span>校园积水探究室</span></div>
+<div class="btns"><button id="how" onclick="help()">说明</button><button id="record" onclick="logView()">探究记录</button><button onclick="resetAsk()">重来</button></div>
+</div></header>
+<div class="wrap"><div class="topline"><h1 id="pageTitle">同样下了 30 毫米雨，为什么只有一场让操场积水？</h1><div class="snav" id="steps"></div></div>
+<main><section class="panel" id="lab"></section><section class="panel field" id="work" aria-live="polite"></section></main>
+<footer class="row"><span class="footpill" id="mode"></span><span>模拟数据仅供探究。请勿填写姓名，关闭前请导出记录。</span></footer></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script>
+'use strict';
+function campus(level, raining, uid, d=1) {
+  const p='park'+String(uid??0).replace(/\W/g,'')+'_', url=s=>'url(#'+p+s+')';
+  const water=Math.min(1,Math.max(0,Number(level)/20||0));
+  const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const g=(a,html)=>'<g transform="'+a+'">'+html+'</g>';
+  const tr=(x,y,s)=>g('translate('+x+' '+y+')',s);
+  const r=(x,y,w,h,c,d=0,attr='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+d+'" fill="'+c+'" '+attr+'/>';
+  const e=(x,y,w,h,c,o=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+c+'" opacity="'+o+'"/>';
+  const path=(d,c,attr='')=>'<path d="'+d+'" fill="'+c+'" '+attr+'/>';
+  const stroke=(d,c,w=1,o=1,attrs='')=>path(d,'none','stroke="'+c+'" stroke-width="'+w+'" stroke-opacity="'+o+'" '+attrs);
+  const edge=(c,w=1)=>'stroke="'+c+'" stroke-width="'+w+'"';
+  const grad=(n,cols,axis='x1="0" y1="0" x2=".4" y2="1"')=>'<linearGradient id="'+p+n+'" '+axis+'>'+cols.map((c,i)=>'<stop offset="'+(i/(cols.length-1))+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+  const X=(u,v)=>u+.32*v,Y=(u,v)=>145-.16*u+.5*v;
+  const iso=(u,v,h,s)=>g('matrix(1 -.16 .32 .5 '+X(u,v)+' '+(Y(u,v)-h)+')',s);
+  const front=(u,v,h,s)=>g('matrix(1 -.16 0 1 '+X(u,v)+' '+(Y(u,v)-h)+')',s);
+  const side=(u,v,h,s)=>g('matrix(.32 .5 0 1 '+X(u,v)+' '+(Y(u,v)-h)+')',s);
+  const prism=(x,y,w,d,h,t,f,l,z=0)=>side(x,y,z+h,r(0,0,d,h,l))+front(x,y+d,z+h,r(0,0,w,h,f))+iso(x,y,z+h,r(0,0,w,d,t));
+  let seed=1447;
+  const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+  const defs=grad('grass',['#b6d29d','#d5dfaf','#b2cc98'])+
+    grad('pitch',['#70c482','#60ae84','#328765'])+
+    grad('track',['#f5a16c','#dc7754','#ce5c42'])+
+    grad('leaf',['#a7cf73','#6da951','#387f5b'])+
+    grad('leaf2',['#77b993','#419678','#206756'])+
+    grad('leaf3',['#d8db76','#93bb5e','#589951'])+
+    grad('glass',['#326282','#739db3','#a4c3cc'])+
+    grad('wall',['#ffedcb','#f1d6ae'])+
+    grad('pool',['#a6eaff','#3cbdea','#0676bd'])+
+    grad('roof',['#91b1b8','#c1ceca'])+
+    '<clipPath id="'+p+'field">'+r(-245,-115,490,230,'white',115)+'</clipPath>';
+  function tree(u,v,s,shade){
+    const a=shade===0?'leaf':shade===1?'leaf2':'leaf3';
+    const c=shade===0?'#c1dc8d':shade===1?'#9bceb0':'#dce799';
+    return tr(X(u,v),Y(u,v),g('scale('+s+')',
+      e(-12,3,25,8,'#325d3b',.17)+e(-3,0,13,4,'#225d43',.2)+
+      path('M-3 0L-2 -32H2L3 0Q0 2 -3 0','#845638')+
+      e(0,-37,19,24,url(a))+e(-10,-32,13,15,url(a))+
+      e(11,-34,12,16,url(a))+e(1,-49,15,15,url(a))+
+      e(6,-59,6,2.2,c,.5)+e(11,-55,3,2,c,.35)));
+  }
+  function row(coords){
+    return coords.sort((a,b)=>Y(a[0],a[1])-Y(b[0],b[1])).map(t=>tree(...t)).join('');
+  }
+  function hall(x,y,w,d,h,n){
+    const frontWindows=rep(n,i=>tr((w/n)*(i+.5),0,
+      rep(3,j=>tr(0,j*28+8,r(-12.5,-1,25,19,'#fff4da',.7)+
+        r(-11,0,22,17,url('glass'))+r(-1,0,1.7,17,'#f8ebce')+
+        r(-11,4,22,1.3,'#f6ebd3')+r(-13,17,26,1.8,'#b48360')))));
+    const sideWindows=rep(Math.floor(d/32),i=>tr((i+.5)*d/Math.floor(d/32),0,
+      rep(3,j=>tr(0,j*28+8,r(-10,0,20,17,'#537787')+r(0,0,2,17,'#c9b7a2')+r(-11,17,22,1.8,'#f0d7ae')))));
+    return iso(x-88,y+8,0,r(0,0,w+75,d+33,'#345750',7,'opacity=".18"'))+
+      prism(x,y,w,d,h,'#d4cebb',url('wall'),'#d4ab86')+
+      front(x,y+d,h,frontWindows+r(0,h-5,w,5,'#d19a6b')+rep(2,j=>r(0,27+j*28,w,1.5,'#e5b287')))+
+      side(x,y,h,sideWindows+r(0,h-5,d,5,'#ae795a'))+
+      prism(x-4,y-4,w+8,d+8,5,'#f8eedc','#dc9765','#bd7956',h)+
+      prism(x-5,y-5,w+10,d+10,3,'#fff8eb','#fff8e7','#e8d5bd',h+5)+
+      iso(x,y,h+8,r(1,2,w-2,d-4,url('roof'))+r(1,2,w-2,5,'#879da6')+r(w-7,2,6,d-4,'#829ba5')+
+        rep(3,i=>r(w*.45+i*18,26,12,29,'#ebede3',1,edge('#8b9d9d',1))))+
+      prism(x+w*.18,y+16,33,23,10,'#fbf5e5','#c6c9c4','#99acae',h+8)+
+      prism(x+w*.18+3,y+19,12,13,3,'#a5b2ae','#819898','#819898',h+18);
+  }
+  function drain(x,y){
+    return iso(x,y,0,r(-30,-9,60,18,'#f5e8ce',3)+r(-28,-8,56,15,'#839694',2)+r(-26,-6,52,12,'#c6ccbd',2)+rep(11,i=>r(-24+i*4.52,-5,2.9,10,'#213e50',1))+(d?'':rep(6,i=>e(-18+i*6.2,Math.sin(i*2.6)*2,6,3.7,i%2?'#ea9535':'#b25421'))));
+  }
+  function lamp(x,y){
+    return tr(X(x,y),Y(x,y),e(-5,1,10,2,'#324f4d',.2)+r(-2.3,-8,4.6,8,'#415c62',1.2)+r(-1,-54,2,48,'#527075')+r(-5,-56,10,5,'#f9f3cf',2)+r(-6,-57,12,2,'#526773',1));
+  }
+  function pitch(){
+    const lane=(i)=>r(-301+i*11.2,-170+i*11.2,602-i*22.4,340-i*22.4,'none',170-i*11.2,edge('#fff5da',1.5));
+    return iso(474,335,0,r(-320,-188,640,376,'#a6b99a',188)+r(-318,-186,636,372,'#faf1de',186)+
+      r(-312,-180,624,360,'#e2d2b3',180)+r(-308,-176,616,352,url('track'),176)+
+      rep(6,lane)+rep(5,i=>stroke('M'+(43+i*7)+' 114v56','#fff7de',1.5))+
+      r(-245,-115,490,230,url('pitch'),115)+
+      '<g clip-path="url(#'+p+'field)">'+rep(7,i=>r(-243+72*i,-115,36,230,'#dcf5b8',0,'opacity=".13"'))+'</g>'+
+      r(-177,-94,354,188,'none',0,edge('#fff9df',2.3))+
+      stroke('M0 -94V94M-177 -56h49v112h-49M-177 -27h17v54h-17M177 -56h-49v112h49M177 -27h-17v54h17M-128 -21Q-108 0 -128 21M128 -21Q108 0 128 21','#fff9df',2.1)+
+      '<circle cx="0" cy="0" r="30" fill="none" stroke="#fff9df" stroke-width="2.1"/>'+e(0,0,2.8,2.8,'#fff9df')+e(144,0,2.4,2.4,'#fff9df')+e(-144,0,2.4,2.4,'#fff9df'));
+  }
+  function goal(x,s){
+    return iso(x,315,0,path('M0 0h'+(-19*s)+'v40h'+(19*s)+'Z','#235c49','opacity=".32"'))+
+      iso(x,315,16,r(Math.min(0,11*s),0,11,40,'#fff',0,'opacity=".28"')+rep(7,i=>stroke('M0 '+6*i+'h'+(11*s),'#fff',.9,.62)))+
+      side(x+11*s,315,16,r(0,0,40,16,'#fff',0,'opacity=".17"')+rep(8,i=>stroke('M'+(5*i)+' 0v16','#fff',1,.56)))+
+      side(x,315,16,stroke('M0 16V0H40V16','#fffef1',3))+
+      front(x,355,16,stroke('M0 0h'+(11*s)+'v16','#edf8f2',1.8));
+  }
+  function pool(u,v,s,n){
+    const factor=(.27+.73*Math.sqrt(water))*s;
+    return iso(u,v,0,g('scale('+factor+')',
+      path('M-132 0Q-130 -20 -92 -25Q-50 -27 -53 -44Q-45 -66 -12 -54Q10 -42 47 -50Q91 -62 97 -30Q98 -17 124 -10Q155 8 109 24Q99 31 83 46Q70 60 25 53Q-12 51 -32 61Q-63 72 -85 47Q-91 31 -105 28Q-140 24 -132 0Z',url('pool'),'stroke="#e0fcff" stroke-width="2.8" opacity=".92"')+
+      stroke('M-115 -1Q-108 -12 -83 -14T-39 -33 M-25 52Q0 44 17 46 M79 -36Q76 -42 59 -41','#e3ffff',4,.94)+
+      stroke('M-107 0h20M65 -10h38M-55 37h20M42 32h22M-4 -23h24','#fff',3,.87)+
+      rep(n,i=>tr(73*Math.cos(2.4*i),34*Math.sin(2.4*i),'<ellipse rx="11" ry="7" stroke="#edffff" opacity=".8" fill="none" stroke-width="1.6"/>'+e(0,0,2,2,'#f5ffff')))));
+  }
+  const ground=iso(0,0,0,r(-700,-600,2600,1860,url('grass'))+
+    r(-600,-230,2300,245,'#a0c38d')+r(-600,100,2300,44,'#e8dfc6')+
+    r(10,60,153,506,'#ede6cf',22)+r(13,104,141,435,'#e2d8b9',16)+
+    r(786,-130,55,870,'#f4ebd4')+r(794,-130,38,870,'#e1d7be')+
+    r(-600,521,2200,38,'#f1e9d4')+r(-600,527,2200,26,'#e4dac4')+
+    r(900,-400,160,1600,'#a8bcb8')+stroke('M980 -350v1500','#fffde9',4,1,'stroke-dasharray="32 22"')+
+    rep(11,i=>r(904+14*i,107,8,32,'#f9f5e8'))+
+    r(-900,608,2200,138,'#b5c3bf')+
+    stroke('M-690 680h2000','#fffde9',4,1,'stroke-dasharray="32 22"')+
+    rep(6,i=>r(779+i*12,613,7,60,'#f9f5e8'))+
+    rep(9,i=>r(33,177+i*39,97,2,'#c6bc9f'))+
+    rep(14,i=>r(140+i*49,116,1.6,28,'#d3c9ad')));
+  let art=ground+
+    row(Array.from({length:24},(_,i)=>[62+i*37,50+rnd()*46,.65+rnd()*.63,i%3]))+
+    hall(44,-14,334,112,88,10)+
+    front(211,98,29,r(-26,-5,52,34,'#fff2d2')+r(-20,0,40,29,'#2d5266')+
+      rep(4,i=>r(-19+10*i,1,8,27,'#618c9f')))+
+    prism(177,96,68,24,4,'#fff8e2','#b96f42','#df9663',31)+
+    prism(183,99,3,19,31,'#fff2d9','#fbe3c0','#cc9875')+
+    prism(238,99,3,19,31,'#fff2d9','#fbe3c0','#cc9875')+
+    prism(175,98,72,26,3,'#dfcbac','#b8a68f','#b8a68f')+
+    prism(172,124,78,6,1.6,'#fff8eb','#c7b794','#c7b794')+
+    hall(-137,100,161,200,88,5)+
+    row([[121,111,.9,1],[319,113,.8,1],[349,128,.73,0],[397,118,.87,2],[453,102,1.07,1],[554,94,.85,0],[660,102,.87,2],[721,114,1.1,1],[865,160,1.2,0],[873,240,.98,2],[873,316,1.15,1]])+
+    pitch()+goal(297,-1)+goal(651,1)+drain(351,518)+drain(633,518)+drain(739,451)+
+    lamp(486,146)+lamp(698,152)+lamp(762,276)+lamp(91,334)+
+    row([[171,215,1.13,1],[91,252,.95,0],[48,321,1.17,1],[39,394,.91,2],[18,370,1,0],[138,400,.91,0],[165,464,1.21,1],[201,499,.82,2],[229,488,.94,0],[780,388,.8,1],[772,491,1.29,0]]);
+  if(water)art+=pool(572,452,.91,5)+pool(338,470,.54,3)+(water>.3?pool(689,320,.51,4):'');
+  art+=row(Array.from({length:21},(_,i)=>[i*44-50,569+rnd()*42,.62+rnd()*.42,[0,1,2,0][i%4]]))+lamp(303,532)+lamp(711,537);
+  if(raining)art+=r(0,0,1000,444,'#43799b',0,'opacity=".07"')+rep(raining>=10?265:raining>=5?145:78,i=>stroke('M'+Math.round(1000*rnd())+' '+Math.round(445*rnd())+'l-4 '+Math.round(8+9*rnd()),'#f1fcff',i%3?1.35:1.8,.31+rnd()*.5));
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 444" style="width:100%;height:auto;display:block" role="img" aria-label="校园操场'+(raining?'降雨中':'')+(water?'，局部积水':'，无积水')+'" stroke-linejoin="round" stroke-linecap="round"><defs>'+defs+'</defs>'+art+'</svg>';
+}
+const U=[5,5,5,5,5,5], C=[2,2,11,11,2,2];
+const profile=[U,C], fNames=['均匀雨','集中雨'], dNames=['受限','畅通'], cap=[5,8];
+const rows=['甲','乙','加测一','加测二','参照','新实验'];
+const hyp=['只与降雨分布有关','只与排水能力有关','两种因素都可能起作用','现有证据不足'];
+const degree=['不太确定','有些把握','很有把握'];
+const accept=['能消除全程积水','能减轻积水，仍会短时积水','对积水没有影响','目前证据不足'];
+const compare=['低于 6 毫米','等于 6 毫米','高于 6 毫米'];
+const modes=['协商组','比较组'];
+const goals=['改变甲的排水能力','恢复乙的排水能力','复查乙的原始记录'];
+const pairName=(r,d)=>fNames[r]+' · 排水'+dNames[d];
+function simulate(rain,d){
+ let h=0;
+ const depths=rain.map(x=>h=Math.max(0,h+x-cap[d]));
+ return {rain:rain.slice(),d,depths,peak:Math.max(...depths),end:depths[5]};
+}
+const scenario=(r,d)=>({...simulate(profile[r],d),r,name:pairName(r,d)});
+const initial=()=>[scenario(0,1),scenario(1,0)];
+const code=(r,d)=>2*r+d;
+const pairByCode=k=>[Math.floor(k/2),k%2];
+const nameOf=k=>pairName(...pairByCode(k));
+function checkHypotheses(history){
+ return [history.every(s=>s.peak===(s.r?12:0)),history.every(s=>s.peak===(s.d?0:12))];
+}
+function suggestion(history,goal,adaptive){
+ const remaining=[0,3].filter(n=>!history.some(s=>code(s.r,s.d)===n));
+ const base=remaining[0]??null,request=[0,3,null][goal];
+ const focus=adaptive&&remaining.includes(request)?request:base;
+ return {base,request,focus,remaining};
+}
+function describe(s){return s.name+'，峰值 '+s.peak+' 毫米，雨停时 '+s.end+' 毫米。'}
+function forecastFor(old,k) {
+ const [r,d]=pairByCode(k),repeat=old.find(s=>s.r===r&&s.d===d);
+ if(repeat)return {value:repeat.peak,reason:'这组条件已经测过。我预计重放会得到相同的峰值。'};
+ const [rainOnly,drainOnly]=checkHypotheses(old);
+ if(drainOnly)return {value:d?0:12,reason:'按我最初的假设，峰值只取决于排水能力。排水'+dNames[d]+'时，应该与'+(d?'甲':'乙')+'的峰值相同。'};
+ if(rainOnly)return {value:r?12:0,reason:'我的排水假设已经被推翻。试用“只看雨型”的解释，我会预测它与'+(r?'乙':'甲')+'的峰值相同。'};
+ return {value:0,reason:'均匀雨每段 5 毫米，受限排水每段最多排 5 毫米。我预计每段都能排完。'};
+}
+function replyAfter(history,round){
+ const s=history.at(-1),k=code(s.r,s.d),seen=n=>history.some(t=>code(t.r,t.d)===n);
+ if(round===1){
+  if(k===3)return '我原以为只要排水畅通就不会积水，但第 40 分钟仍有 6 毫米。我撤回“只看排水”的解释。疏通后，最高积水总会减少 6 毫米吗？怎样检验？';
+  if(k===0)return '我原以为排水受限就会积水，但均匀雨下的峰值是 0 毫米。我撤回“只看排水”的解释。假如只看雨型，恢复乙的排水后，峰值还会是 12 毫米吗？';
+  return '这次复查和原记录一致，仍无法分辨两种解释。怎样只改变一个条件，直接检验疏通排水口的作用？';
+ }
+ if(seen(0)&&seen(3))return '四种组合都测过了。疏通前后，集中雨的峰值从 12 毫米降到 6 毫米，均匀雨的峰值都为 0。这两组差异能用同一个解释说明吗？';
+ if(seen(3))return '恢复排水后，乙在第 40 分钟仍有积水，雨停时却已经排空。“只看排水”无法解释这一点。还缺哪组数据才能知道均匀雨时疏通有没有用？';
+ if(seen(0))return '均匀雨在两种排水条件下都没有积水，我不能再只看排水。但我们尚未重放排水畅通时的乙，现有证据能回答学校的问题吗？';
+ return '两次都复查了已有条件。甲和乙同时改变了雨型与排水能力。我们还不能分清它们各自的作用。';
+}
+function transferRun(slots,d){
+ const rain=Array.from({length:6},(_,i)=>slots.includes(i)?11:2);
+ return {...simulate(rain,d),name:'自选雨型 · 排水'+dNames[d],r:2};
+}
+function isDiagnostic(slots,d){return d===1&&slots.length===2&&Math.abs(slots[1]-slots[0])>1}
+const $=k=>document.getElementById(k);
+const esc=s=>String(s??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const read=()=>($('why')?.value||'').trim();
+const glyph='<svg aria-hidden="true" viewBox="0 0 40 42"><path d="M20 6v10" stroke="#08645c" stroke-width="2"/><circle cx="20" cy="6" r="4" fill="#d18a42"/><rect x="3" y="12" width="34" height="25" rx="10" fill="#0d6969"/><path d="M12 21v4m16-4v4" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M16 29q4 4 8 0" fill="none" stroke="#ffd985" stroke-width="2" stroke-linecap="round"/></svg>';
+let state,mode,hist,logs,view,tick,trial,init,round,plans,chosen,advice,report,slots,independent,started,playing,participant='',pending;
+const query=new URLSearchParams(location.search);
+const lock=['joint','data'].indexOf(query.get('mode')),study=query.get('study')==='1';
+const copy=x=>JSON.parse(JSON.stringify(x));
+const inTest=()=>state==='transfer'||state==='transferExplain';
+function boot(m=0){
+ pause();state='start';mode=lock<0?m:lock;hist=initial();logs=[];view=1;tick=3;trial=0;round=1;plans=[];chosen={};init=null;advice=null;report=null;slots=[];independent=null;started=Date.now();pending=null;participant='';$('record').textContent='探究记录';draw();
+}
+function eventLog(who,type,txt,extra={}){
+ logs.push({序号:logs.length+1,时间:new Date().toISOString(),秒:+((Date.now()-started)/1000).toFixed(3),阶段:state,轮次:state==='start'?0:inTest()?3:round,主体:who,事件:type,内容:txt,参数:copy(extra)});
+ $('record').textContent='探究记录 · '+logs.length;
+}
+function message(t,b){
+ pause();const d=$('dialog');d.innerHTML='<div class="row"><h2 id="dialogTitle">'+t+'</h2><button onclick="$(\'dialog\').close()">关闭</button></div>'+b;
+ if(!d.open)d.showModal();d.scrollTop=0;
+}
+function help(){
+ if(inTest())return;
+ message('探究说明','<p>学校想知道，疏通排水口能否让操场在乙场雨中全程不积水。先独立提出假设，再和同伴协商两次加测，最后独立检验一个新说法。</p><h3>查看记录</h3><p>点选甲、乙切换场次。蓝柱是每 10 分钟的雨量，橙线是每段结束时的积水深度。点击图中任一时段，或拖动时间轴，查看操场的变化。水洼大小只作示意。峰值取六个时段末的最大值。</p><h3>实验条件</h3><p>每场从零积水开始，忽略入渗和蒸发。每段未排完的水保留到下一段。初判提交后，排水记录才会开放。数据来自教学模拟。</p><h3>同伴和记录</h3><p>小汐是按规则回应的模拟同伴，读取点选的目标与已完成的实验数据。文字回答保留供回看和人工分析。两次加测都由你决定实际条件。</p><p>没有联网提交。请勿填写个人信息。刷新或离开会丢失记录，请先导出。独立挑战期间暂时隐藏先前记录。</p>');
+}
+function exportsUI(){
+ return '<div class="row pad"><button class="primary" onclick="downloadData()">导出 JSON</button><button onclick="downloadData(true)">导出 CSV</button></div>';
+}
+function logView(){
+ if(inTest())return;
+ message('探究记录',(logs.length?exportsUI():'<p>提交初始假设后，可以回看探究过程。</p>')+logs.map(e=>'<div class="logline"><small>'+e.序号+'　'+e.秒+' 秒　'+e.主体+'</small>　<b>'+e.事件+'</b><p>'+esc(e.内容)+'</p></div>').join(''));
+}
+function payload(){
+ return {版本:'2.1',代号:participant,开始时间:new Date(started).toISOString(),材料:'雨落操场 · 教学模拟',模式:modes[mode],限制反馈:study,单位:'毫米，每段10分钟',排水能力:cap,变量说明:'r=0均匀、1集中、2自定，d=0受限、1畅通。位置从0计。k=2*r+d。',初判:init,加测:plans,调查结论:report,逐步记录:logs,公开实验:hist,独立作答:independent};
+}
+function csvData(){
+ const csvCell=v=>{let t=String(v??'');if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"';};
+ const cols=['代号','组别','序号','时间','秒','阶段','轮次','主体','事件','内容','参数'];
+ return '\ufeff'+[cols,...logs.map(e=>[participant,modes[mode],...cols.slice(2,-1).map(k=>e[k]),JSON.stringify(e.参数)])].map(row=>row.map(csvCell).join(',')).join('\r\n');
+}
+function downloadData(csv=false){
+ if(inTest())return;
+ const blob=new Blob([csv?csvData():JSON.stringify(payload(),null,2)],{type:csv?'text/csv;charset=utf-8':'application/json;charset=utf-8'});
+ const el=document.createElement('a');el.download='校园积水_'+(participant||'匿名')+'_'+started+(csv?'.csv':'.json');el.href=URL.createObjectURL(blob);document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),3000);
+}
+function resetAsk(){
+ if(!logs.length){boot(mode);return}
+ message('重新开始探究？','<p>重新开始会清空本次记录。'+(inTest()?'独立作答完成后才可导出。':'')+'</p><div class="row pad">'+(inTest()?'':'<button onclick="downloadData()">先导出记录</button>')+'<button class="primary" onclick="resetNow()">确认重来</button></div>');
+}
+function resetNow(){$('dialog').close();boot(mode)}
+function warn(txt){$('warning').textContent=txt;$('warning').scrollIntoView({block:'nearest'});return false}
+function title(t,desc=''){return '<div class="head"><h2>'+t+'</h2>'+(desc?'<p class="meta">'+desc+'</p>':'')+'</div>'}
+function promptLine(t){return '<div class="prompt">'+t+'</div>'}
+function writing(t,placeholder,def=''){return '<label class="prompt" for="why">'+t+'</label><textarea rows="2" id="why" maxlength="350" placeholder="'+placeholder+'">'+esc(def)+'</textarea>'}
+function action(fn,txt){return '<div class="notice" id="warning" role="alert"></div><button class="primary mainbtn" onclick="'+fn+'">'+txt+'</button>'}
+function agent(t,who='小汐 · AI 同伴'){return '<div class="assistant">'+glyph+'<div><strong>'+who+'</strong><p>'+t+'</p></div></div>'}
+function selectSet(key,opts,cls='chipset'){
+ return '<div class="'+cls+'">'+opts.map((t,i)=>'<button data-pick="'+key+'" onclick="pick(\''+key+'\','+i+')" aria-pressed="'+(chosen[key]===i)+'">'+t+'</button>').join('')+'</div>';
+}
+function pick(key,val){
+ const before=chosen[key];chosen[key]=val;
+ document.querySelectorAll('[data-pick="'+key+'"]').forEach((e,i)=>e.setAttribute('aria-pressed',String(val===i)));
+ if($('warning'))$('warning').textContent='';
+ if(state==='negotiate'&&['r','d'].includes(key)){
+  if(before!==val){eventLog('学生','调整条件',pairName(chosen.r,chosen.d),{r:chosen.r,d:chosen.d});if($('peak'))$('peak').value=''}
+  displayPlan();
+ }
+ if(state==='transfer'&&key==='d'&&before!==val){eventLog('学生','选择排水能力',dNames[val],{d:val});pick('transferPred',-1)}
+}
+function updateMode(m){mode=lock<0?m:lock;$('mode').textContent='离线实验 · 同伴由规则模拟'+(lock<0?' · '+modes[mode]:'')}
+function chart(s){
+ const X=i=>41+86*i,Y=x=>120-7.8*x;
+ let draw='';
+ for(const n of [0,4,8,12])draw+='<path d="M30 '+Y(n)+'H555" stroke="#dce8e7" stroke-dasharray="4 3"/><text x="19" y="'+(Y(n)+4)+'" fill="#53727a" font-size="15" text-anchor="end">'+n+'</text>';
+ const pts=s.depths.map((v,i)=>[X(i)+39,Y(v)]);
+ draw+='<rect id="band" x="'+X(tick)+'" y="9" width="78" height="119" fill="#e2f3ee" rx="6"/>';
+ s.rain.forEach((n,i)=>{
+  draw+='<rect x="'+(X(i)+19)+'" y="'+Y(n)+'" width="40" rx="4" height="'+(120-Y(n))+'" fill="#68b9eb"/><text x="'+(X(i)+22)+'" y="'+(Y(n)-6)+'" fill="#175779" font-size="16" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">'+n+'</text><text x="'+(X(i)+39)+'" y="146" fill="#43666b" font-size="16" text-anchor="middle">'+(i+1)*10+'′</text>'
+ });
+ draw+='<polyline fill="none" points="'+pts.map(a=>a.join(',')).join(' ')+'" stroke="#d85416" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3"/>';
+ pts.forEach(([x,y],i)=>{draw+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#fff" stroke="#d85416" stroke-width="2.6"/><text x="'+(x+10)+'" y="'+(y+(y<23?13:-6))+'" fill="#95370c" font-size="15" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3">'+s.depths[i]+'</text>'});
+ pts.forEach(([x,y],i)=>{draw+='<rect class="mark" x="'+(x-41)+'" y="0" width="82" height="153" fill="transparent" onclick="jumpTo('+i+')"><title>第 '+(i+1)*10+' 分钟，雨量 '+s.rain[i]+'，积水 '+s.depths[i]+' 毫米</title></rect>'});
+ return '<svg role="img"  aria-label="各段雨量 '+s.rain.join('、')+'。积水深度 '+s.depths.join('、')+'。" viewBox="0 0 565 154">'+draw+'</svg>';
+}
+function jumpTo(i){pause(); showTick(i);inspectTime()}
+function sceneAt(s,i){
+ return '<div>'+campus(s.depths[i],s.rain[i],58,s.d)+'</div><div class="weather">第 '+(i+1)*10+' 分钟　雨量 '+s.rain[i]+' mm　积水 <strong>'+s.depths[i]+' mm</strong></div>';
+}
+function showTick(i){
+ tick=i;const s=hist[view];$('scene').innerHTML=sceneAt(s,tick);$('band').setAttribute('x',41+86*i);$('time').value=i;$('clock').textContent=(i+1)*10+' 分钟';
+}
+function pause(){if(playing)clearInterval(playing);playing=null;if($('play'))$('play').textContent='播放'}
+function play(){
+ if(playing){pause();return}eventLog('学生','播放场次',rows[view],{view});
+ showTick(0);$('play').textContent='暂停';playing=setInterval(()=>{showTick(tick+1);if(tick===5)pause()},830)
+}
+function showRow(n){
+ if(!hist[n]||(inTest()&&n<4))return;pause();view=n;const h=hist[n];eventLog("学生","调阅记录",rows[n],{view:n});tick=h.peak>0?h.depths.indexOf(h.peak):5;left();
+}
+function left(){
+ const s=hist[view];let ids=hist.map((v,i)=>i);
+ if(state==='transfer'||state==='transferExplain')ids=ids.filter(i=>i>=4);
+ const capText=state==='start'?'两场雨各持续 60 分钟，每段 10 分钟。点选甲、乙对比记录。':'每 10 分钟最多排水 8 毫米（畅通）或 5 毫米（受限）。初始无水，忽略下渗，未排完的水留至下一时段。';
+ $('lab').innerHTML='<div class="lheader row"><h3>'+rows[view]+'　'+s.name+'</h3><div class="tabs">'+ids.map(i=>'<button aria-pressed="'+(view===i)+'" onclick="showRow('+i+')">'+rows[i]+'</button>').join('')+'</div></div><div id="scene" class="scene">'+sceneAt(s,tick)+'</div><div class="chart"><div class="row chartHdr"><div class="legend"><span>每段雨量</span><span class="water">段末积水</span></div><small>单位　毫米</small></div><div id="curve">'+chart(s)+'</div><div class="range"><button onclick="play()" id="play">播放</button><input id="time" aria-label="查看第几个时段" type="range" min="0" max="5" value="'+tick+'" oninput="pause();showTick(+this.value)" onchange="inspectTime()"><span class="meta" id="clock">'+(tick+1)*10+' 分钟</span></div></div><div class="tablepad"><table><thead><tr><th>记录</th><th>降雨分布</th><th>排水</th><th>峰值</th><th>雨停时</th></tr></thead><tbody>'+ids.map(i=>{
+  const t=hist[i];return '<tr class="'+(i===view?'active':'')+'"><td>'+rows[i]+'</td><td>'+(fNames[t.r]||'自选雨型')+'</td><td>'+dNames[t.d]+'</td><td><b>'+t.peak+'</b> mm</td><td>'+t.end+' mm</td></tr>'
+ }).join('')+'</tbody></table></div><div class="under">'+capText+'<details><summary>每 10 分钟的原始数据</summary><table><tbody>'+[['分钟',[10,20,30,40,50,60]],['雨量',s.rain],['积水',s.depths]].map(a=>'<tr><td>'+a[0]+'</td>'+a[1].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></details></div>';
+}
+
+function inspectTime(){eventLog('学生','查看时段',rows[view]+' 第 '+(tick+1)*10+' 分钟',{row:view,tick});}
+function to(step,show=view,fields={}){
+ state=step;chosen=fields;pause();view=show;const s=hist[view];tick=s.peak?s.depths.indexOf(s.peak):5;draw()
+}
+function begin(){
+ const id=$('pid').value.trim();
+ if(id&&!/^[A-Za-z0-9_-]{1,24}$/.test(id)){$('settings').open=true;return warn('代号只用字母、数字、短横线或下划线，最多 24 位。')}
+ participant=id;
+ if(chosen.h==null||chosen.c==null)return warn('请先选一个解释，并标明把握有多大。');
+ if(!read())return warn('请用一句话说说你的理由。');
+ init={h:chosen.h,c:chosen.c,reason:read()};eventLog('学生','独立初判',hyp[init.h]+'，'+degree[init.c]+'。'+init.reason,{...init,mode});firstPlan()
+}
+function firstPlan(){
+ advice=suggestion(hist,-1,false);
+ trial=advice.base;
+ to('draft',view);
+ if(round===1)eventLog('同伴','初始方案','暂按排水解释，建议保留甲的降雨，改成受限排水。',{base:advice.base});
+}
+function propose(){
+ if(chosen.goal==null)return warn('选出你打算优先解决的问题。');
+ if(!read())return warn('请写下为什么先做这次实验。');
+ const goal=chosen.goal;
+ const target=[0,3,2][goal];const reason=read();advice=suggestion(hist,goal,!mode);advice.goal=goal;advice.reason=reason;
+ const pre=round===2?plans[0].note.next:null;
+ eventLog('学生','提交检验目标',goals[goal]+'。'+reason,{target,goal,reason,priorPlan:pre,proposalChanged:round===2&&pre!=null&&pre!==target});
+ const k=advice.focus;
+ const alt=advice.request!=null&&advice.base!==advice.request;
+ const intent=mode?'根据已有记录，我建议优先做这项对照。':advice.request===null?'你想复查原记录。它可以确认重复性，但要区分解释还得改变条件。':alt&&k===advice.request?'你的提议也能区分两种解释。我把优先方案从“'+nameOf(advice.base)+'”改成了下面这一项。':alt?'这项组合已经有记录。我建议补一组没测过的条件。':'我同意你的检验目标，先做下面这一项。';
+ const why=k===0?'与甲相比，只降低排水能力。':'与乙相比，只恢复排水能力。';
+ advice.msg=intent+'<br><strong>'+nameOf(k)+'</strong>。'+why;
+ eventLog('同伴','更新建议',intent+nameOf(k)+'。'+why,{before:advice.base,after:k,changed:k!==advice.base});
+ const [r,d]=pairByCode(target);
+ to('negotiate',view,{r,d});
+}
+function displayPlan(){
+ const k=code(chosen.r,chosen.d);const repeat=hist.findIndex(s=>code(s.r,s.d)===k);
+ const head=repeat>=0?'注意，你目前选的是重测。与'+rows[repeat]+'条件相同，若想检验另一种解释，请调整方案。':k===0?'与甲相比，雨型不变。与乙相比，排水能力不变。':'与乙相比，雨型不变。与甲相比，排水能力不变。';
+ $('planInfo').innerHTML='<b>实际方案　'+nameOf(k)+'</b><br>'+head;
+}
+function commitTrial(){
+ const value=$('peak').value.trim();
+ if(value===''||!Number.isFinite(+value)||+value<0||+value>30)return warn('请输入 0 至 30 之间的预测值，单位为毫米。');
+ if(!read())return warn('请说明你的预测依据。');
+ const k=code(chosen.r,chosen.d),why=read();
+ const pre=round===2?plans[0].note.next:null;
+ const memo={...chosen,why,k,advice:copy(advice),pred:+value,beforeFeedback:pre};
+ eventLog('学生','确定实验与预测',nameOf(k)+'，预测峰值为 '+value+' 毫米。'+why,{k,prediction:+value,why,match:k===advice.focus,priorPlan:pre,actualChanged:round===2&&pre!=null&&pre!==k});
+ memo.partner=forecastFor(hist,k);
+ pending=memo;
+ to('forecast',view);
+ eventLog('同伴','锁定峰值预测','预测 '+memo.partner.value+' 毫米。'+memo.partner.reason,{k,...memo.partner});
+}
+function runTrial(){
+ if(state!=='forecast'||!pending)return;
+ const memo=pending;pending=null;
+ eventLog('学生','运行加测',nameOf(memo.k),{k:memo.k});
+ const s=scenario(memo.r,memo.d);hist.push(s);
+ 
+ memo.matched=s.peak===memo.pred;
+ memo.result=copy(s);plans.push(memo);to('evidence',hist.length-1);
+ eventLog('模拟器','公开结果',describe(s),s);
+}
+function evaluateTrial(){
+ if(chosen.h==null||chosen.c==null)return warn('请记录现在的解释和把握程度。');
+ if(!read())return warn('请写下哪些记录支持你的判断。');
+ if(round===1&&chosen.next==null)return warn('请记录看到同伴反馈之前的下一步打算，也可以选暂未决定。');
+ const note={h:chosen.h,c:chosen.c,reason:read(),next:round===1?[0,3,1,2,null][chosen.next]:null};
+ plans.at(-1).note=note;
+ eventLog('学生','依据证据重新评价',hyp[note.h]+'，'+degree[note.c]+'。'+note.reason,note);
+ if(round===1)eventLog('学生','反馈前的下一步计划',note.next===null?'暂未决定':nameOf(note.next),{k:note.next});
+ const memo=plans.at(-1);memo.prior=checkHypotheses(hist.slice(0,-1));memo.after=checkHypotheses(hist);memo.term=replyAfter(hist,round);eventLog('同伴','根据记录核对解释',memo.term,{prior:memo.prior,after:memo.after});
+ if(round===1){round=2;firstPlan()}else{to('decision',view)}
+}
+function conclude(){
+ if(chosen.act==null)return warn('请先选一个结论，也可以选择证据不足。');
+ if(!read())return warn('请说明依据和仍然不确定的地方。');
+ report={act:chosen.act,reason:read()};eventLog('学生','提交解释',accept[report.act]+'。'+report.reason,report);
+ hist.push(scenario(1,1));slots=[];to('transfer',4,{d:null,transferPred:-1}); eventLog('系统','开始独立检验','同伴已退出，提供相同的参照场次。',hist[4])
+}
+function slotToggle(i){
+ if(slots.includes(i))slots=slots.filter(v=>v!==i);
+ else {if(slots.length===2)return warn('已选两个强降雨时段。先点一个已选时段取消，再选新时段。');slots.push(i);slots.sort((a,b)=>a-b)}
+ eventLog('学生','选择强雨时段',slots.length?slots.map(i=>i+1).join('、'):'已清空',{slots});$('warning').textContent='';pick('transferPred',-1);paintSlots();
+}
+function paintSlots(){
+ $('storm').innerHTML=U.map((_,i)=>{const high=slots.includes(i);return '<button aria-label="第'+(i+1)+'段" aria-pressed="'+high+'" onclick="slotToggle('+i+')"><span>'+(high?'11':'2')+'</span><s style="height:'+(high?44:8)+'px"></s><small>'+(i+1)*10+'′</small></button>'}).join('');
+ $('amount').textContent='已选 '+slots.length+' / 2 个强降雨时段，累计 '+(12+9*slots.length)+' 毫米。'
+}
+function doTransfer(){
+ if(slots.length!==2)return warn('请选择两个强降雨时段。');
+ if(chosen.d===null)return warn('请先选择排水能力。');
+ if(chosen.transferPred<0)return warn('请先预测峰值相对参照组的大小。');
+ if(!read())return warn('请说明这个实验能检验什么。');
+ const t=transferRun(slots,chosen.d);
+ independent={slots:slots.slice(),d:chosen.d,forecast:chosen.transferPred,reason:read(),result:t};
+ eventLog('学生','独立设计新实验','强降雨在第 '+slots.map(i=>i+1).join('、')+' 段，排水'+dNames[t.d]+'。预测'+compare[independent.forecast]+'。'+independent.reason,{slots,d:t.d,forecast:chosen.transferPred,reason:independent.reason});
+ hist.push(t);eventLog('模拟器','独立测试结果',describe(t),t);to('transferExplain',5);
+}
+const cons=['足以推翻这句话','这次没有找到反例','没有保持排水条件，无法检验原说法'];
+function complete(){
+ if(chosen.claim==null)return warn('请评价这次实验能说明什么。');
+ if(!read())return warn('请说明证据与结论之间的联系。');
+ independent.conclusion=chosen.claim;independent.explanation=read();
+ eventLog('学生','独立解释',cons[chosen.claim]+'。'+read(),{conclusion:chosen.claim,reason:read()});to('done',5);
+}
+function hypothesisFeedback(){
+ return selectSet('h',hyp,'grid2')+promptLine('你有多大把握？')+selectSet('c',degree)
+}
+function resultContent(){
+ if(study)return '<div class="report">'+title('已完成本次探究','请在关闭网页前导出记录，交给组织本次活动的老师。')+'<div class="tip">两轮加测与独立作答均已记录。本次活动不展示参考答案。</div>'+exportsUI()+'</div>';
+
+ const completeDesign=isDiagnostic(independent.slots,independent.d);
+ const k=independent.result.peak;
+ let text=independent.d===0?'排水能力与参照场次不同。即使峰值不同，也不符合原说法的前提。':completeDesign?'你把两段强雨分开了，排水能力保持不变。峰值从 6 降到 3 毫米，这是对“峰值一定相同”的直接反例。':'你把强雨排在了相邻时段。这一次峰值相同，仍需检验两段强雨分开的情形。';
+ const path=[init,...plans.map(t=>t.note)];
+ return '<div class="report">'+title('回看你的推理','按顺序对比三次解释，看看哪一条证据改变了你的想法。')+path.map((v,i)=>'<div class="logline"><small>'+(i?'加测'+(i===1?'一':'二')+'后':'最初判断')+'　·　'+degree[v.c]+'</small><p><b>'+hyp[v.h]+'</b></p><p>'+esc(v.reason)+'</p>'+(i?'<div class="take">'+plans[i-1].result.name+'<br>我的预测 '+plans[i-1].pred+' 毫米 · 同伴预测 '+plans[i-1].partner.value+' 毫米 · 实测 '+plans[i-1].result.peak+' 毫米</div>':'')+'</div>').join('')+
+ '<h3>第二次加测的计划</h3><p>同伴反馈前，你的打算是'+(plans[0].note.next==null?'暂未决定':nameOf(plans[0].note.next))+'。反馈后，你实际测试了'+nameOf(plans[1].k)+'。</p><p>'+esc(plans[1].advice.reason)+'</p><h3>给学校的结论</h3><p>'+accept[report.act]+'。'+esc(report.reason)+'</p><div class="tip">完整对照的参考结果　恢复排水使乙的峰值从 12 降到 6 毫米，雨停时已排空。均匀雨时两种排水条件的峰值都是 0。排水恢复能减少多少积水，取决于雨怎么下。</div>'+
+ '<h3>独立挑战</h3><p>你预测'+compare[independent.forecast]+'，实际峰值 '+k+' 毫米。</p><p>'+cons[independent.conclusion]+'。'+esc(independent.explanation)+'</p><div class="fact">'+text+'</div><details><summary>展开水量计算与反例</summary><p>每 10 分钟把新雨量加到上一段余水上，减去排水上限，最低取零。畅通时每段最多排出 8 毫米。连续两段各下 11 毫米，第一段留下 3 毫米，第二段结束累积到 6 毫米。插入一段 2 毫米的小雨，就能在第二次强雨前排空。</p></details>'+exportsUI()+'</div>'
+}
+function draw(){
+ updateMode(mode);
+ document.body.classList.toggle('transfer',inTest());
+ $('record').disabled=inTest();$('how').disabled=inTest();
+ $('pageTitle').textContent=inTest()?'独立检验 · 两段强雨的时间间隔':state==='done'?'雨落操场 · 探究记录':'同样下了 30 毫米雨，为什么只有一场让操场积水？';
+ const phase=state==='start'?0:state==='decision'?3:state==='done'?5:state.startsWith('tr')?4:round;
+ $('steps').innerHTML=['初判','加测一','加测二','解释','独立挑战',study?'完成':'回顾'].map((n,i)=>'<span class="step '+(phase===i?'now':i<phase?'ok':'')+'"><i>'+(i<phase?'✓':i+1)+'</i>'+n+'</span>').join('');
+ left();let h='';
+ if(state==='start'){
+  h=title('疏通排水口，能让操场全程不积水吗？')+'<p>两场雨都持续 1 小时，总雨量都是 30 毫米。甲没有积水，乙的最高积水达到 12 毫米。</p><div class="tip">假如再下一场和乙一样的雨，学校只疏通排水口就够了吗？先写下你的想法，再和同伴设计两次加测。</div>'+promptLine('为什么只有乙出现了积水？')+hypothesisFeedback()+writing('哪些记录支持你的判断？','也可以写下你还需要什么证据。')+action('begin()','提交初始假设，查看同伴的方案')+
+  '<details id="settings" class="settings" '+(study?'open':'')+'><summary>'+(lock<0?'活动设置与代号':'活动代号（选填）')+'</summary><div class="row"><label for="pid">任务代号（选填，请勿填姓名）</label><input id="pid" maxlength="24" autocomplete="off" class="codein" placeholder="教师发放的代号"></div>'+
+  (lock<0?'<div class="mode"><span>同伴模式</span>'+modes.map((v,i)=>'<label><input type="radio" name="mode" '+(mode===i?'checked':'')+' onchange="updateMode('+i+')">'+v+'</label>').join('')+'</div><p class="meta">协商组根据数据和你的提议调整建议。比较组只根据已有数据提出建议。</p>':'')+'</details>';
+ }else if(state==='draft'){
+  const first=round===1;
+  h=title(first?'先查哪条线索？':'你还缺哪条证据？',first?'加测一　·　两次机会都可自行决定实验条件。':'加测二　·　阅读同伴的回应，再决定检验目标。')+
+  (first?agent('我查了排水记录。畅通时，每 10 分钟最多排出相当于 8 毫米的水，受限时只能排 5 毫米。我暂时认为峰值只与排水有关。我的计划是重放甲，只把排水改成受限。你认为先做哪组对照更有用？','小汐 · 模拟 AI 同伴'):'<div class="tip">你刚刚的判断　<b>'+hyp[plans[0].note.h]+'</b><br>'+esc(plans[0].note.reason)+'<br>原计划　'+(plans[0].note.next==null?'暂未决定':nameOf(plans[0].note.next))+'</div>'+agent(plans[0].term,'小汐 · 对照证据后的回应'))+
+  promptLine(first?'你接受这个目标，还是想查别的？':'第二次加测，你优先想检验什么？')+goals.map((g,i)=>'<button class="option" data-pick="goal" aria-pressed="false" onclick="pick(\'goal\','+i+')">'+g+'<span>'+['保留甲的均匀雨，改成排水受限','保留乙的集中雨，恢复排水畅通','重复乙的集中雨和受限排水'][i]+'</span></button>').join('')+writing(first?'为什么优先查这一项？':'同伴的追问是否影响了你的计划？为什么？',first?'你想区分哪两种解释？':'请写出保留或改变计划的依据。')+action('propose()','提交提议，查看同伴回应');
+ }else if(state==='negotiate'){
+  h=title('共同确定实验条件','你有最终决定权。可保留自己的方案，也可以改动条件。')+agent(advice.msg)+
+  promptLine('本次降雨分布')+selectSet('r',fNames,'grid2')+promptLine('本次排水能力')+selectSet('d',['受限 · 5 毫米','畅通 · 8 毫米'],'grid2')+
+  '<div id="planInfo" class="solo meta"></div><label class="prompt" for="peak">你预测整场雨的积水峰值是多少？</label><div class="num"><input type="number" min="0" max="30" step="any" inputmode="decimal" id="peak" placeholder="0–30"> 毫米</div>'+writing('你的预测依据是什么？','若你改动了建议方案，也请说明原因。')+action('commitTrial()','锁定我的预测，查看同伴预测');
+ }else if(state==='forecast'){
+  h=title('两份预测，等实验来检验',nameOf(pending.k))+'<div class="split"><div>我的预测<b>'+pending.pred+' 毫米</b></div><div>同伴的预测<b>'+pending.partner.value+' 毫米</b></div></div><div class="tip">我的依据　'+esc(pending.why)+'</div>'+agent(pending.partner.reason)+
+   '<p class="meta">两份预测都已锁定。运行后请先独立评估证据，再看同伴如何解释。</p>'+action('runTrial()','运行第 '+round+' 次加测');
+ }else if(state==='evidence'){
+  const t=plans.at(-1);const s=t.result;
+  h=title('实验结果符合预期吗？','加测'+(round===1?'一':'二')+'　·　'+s.name)+'<div class="fact">你的预测 '+t.pred+' 毫米　同伴预测 '+t.partner.value+' 毫米<br><b>实际峰值 '+s.peak+' 毫米，雨停时 '+s.end+' 毫米。</b></div><p class="meta">请先独立记录这次结果说明了什么。提交后同伴才会给出回应。</p>'+
+  promptLine('现在你支持哪种解释？')+hypothesisFeedback()+writing('你为什么保留或修改判断？','请引用一次比较。还有什么没有查明？')+(round===1?promptLine('先不看同伴反馈，你下一步想做哪组实验？')+selectSet('next',['均匀雨 · 受限','集中雨 · 畅通','重测甲','重测乙','暂未决定'],'grid2'):'')+action('evaluateTrial()',round===1?'保存判断，安排第二次加测':'保存判断，形成结论');
+ }else if(state==='decision'){
+  h=title('怎样回答学校的问题？','针对乙的这场集中雨，比较恢复排水前后的全过程。')+agent(plans[1].term,'小汐 · 对照证据后的回应')+promptLine('恢复排水后，操场的积水会有什么变化？')+selectSet('act',accept,'grid2')+writing('写一份简短的调查结论','用记录中的数值解释，结论对均匀雨也成立吗？')+
+  '<div class="tip">提交后，同伴退出。系统会提供一份共同的参照记录，供你独立检验新的说法。</div>'+action('conclude()','提交调查结论，独立挑战');
+ }else if(state==='transfer'){
+  h=title('同样的总雨量和最强雨量，峰值一定相同吗？','独立挑战　·　同伴已退出，你只有一次实验机会。')+
+  '<div class="fact">有人认为，只要总雨量、最强 10 分钟的雨量和排水能力相同，最高积水就一定相同。</div><p>参照场次的两段强雨相邻，排水畅通，峰值是 6 毫米。你会怎样检验这句话？</p>'+
+  promptLine('点选两个时段，每段下 11 毫米，其余各下 2 毫米。')+'<div id="storm" class="test-grid"></div><div class="meta" id="amount"></div>'+promptLine('选择排水能力')+selectSet('d',['受限 · 5 毫米','畅通 · 8 毫米'],'grid2')+
+  promptLine('你预测这次的最高积水会怎样？')+selectSet('transferPred',compare)+writing('为什么这样安排？','请说明这次试验能检验什么。')+action('doTransfer()','提交独立方案并测试');
+ }else if(state==='transferExplain'){
+  h=title('这条说法还成立吗？','独立挑战　·　比较新实验与参照场次。')+'<div class="fact">原说法　总雨量、最强 10 分钟的雨量和排水能力相同，最高积水就一定相同。</div><p>你的预测为'+compare[independent.forecast]+'。新实验最高积水为 <b>'+independent.result.peak+' 毫米</b>。</p>'+promptLine('你怎样评价这次实验？')+cons.map((n,i)=>'<button class="option" data-pick="claim" aria-pressed="false" onclick="pick(\'claim\','+i+')">'+n+'</button>').join('')+writing('哪段数据支持你的结论？','能否说明积水是如何形成和消退的？')+action('complete()',study?'完成挑战，保存记录':'完成挑战，回看推理');
+ }else h=resultContent();
+ const stages={start:'独立提出假设',draft:'协商检验目标',negotiate:'设计对照实验',forecast:'对照双方预测',evidence:'独立评估证据',decision:'综合证据与修正解释',transfer:'独立设计实验',transferExplain:'独立解释结果',done:study?'提交记录':'回顾与反思'};
+ $('work').innerHTML='<div class="capline">'+stages[state]+'</div>'+h;$('work').classList.toggle('compact',state!=='start');
+ if(state==='transfer')paintSlots();if(state==='negotiate')displayPlan();
+ if(window.innerWidth<=780&&!['start','evidence','transfer','transferExplain'].includes(state))$('work').scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+boot(lock<0?0:lock);
+
+</script></body></html>
